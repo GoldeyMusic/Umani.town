@@ -8,7 +8,7 @@ palmiers, buissons, fleurs, rochers ; l'eau est décrite par un masque de tuiles
 du tileset coolio_animated_water). Le bâtiment SACEM (calques Photoshop de David à l'échelle 0,72)
 va dans walls (base) et roof (toit).
 
-Sorties : tilesets/sacem-test/coolio_*.png, general shadow.png, God ray linear 45 tall.png
+Sorties : tilesets/campus/coolio_*.png, general shadow.png, God ray linear 45 tall.png
           paint-sacem/water.json, collisions.png, clears.json, areas.json
 """
 import json, os, pickle, sys
@@ -481,7 +481,7 @@ g2[:, GW:] = vals
 # 11. Sorties
 # =====================================================================================
 os.makedirs(OUT_TS, exist_ok=True); os.makedirs(PAINT, exist_ok=True)
-# peintures retouchées à la main (Photoshop) : listées dans tilesets/sacem-test/KEEP.txt, un nom de fichier par ligne -> jamais réécrites
+# peintures retouchées à la main (Photoshop) : listées dans tilesets/campus/KEEP.txt, un nom de fichier par ligne -> jamais réécrites
 keep_f = os.path.join(OUT_TS, "KEEP.txt")
 KEEP = {l.strip() for l in open(keep_f) if l.strip() and not l.startswith("#")} if os.path.exists(keep_f) else set()
 def save_painting(a, fname):

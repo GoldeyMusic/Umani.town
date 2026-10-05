@@ -8,7 +8,7 @@ OLD_W, H, NEW_W = 60, 93, 108
 HERE = os.path.dirname(os.path.abspath(__file__))           # <repo>/tools/sacem
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))      # racine du repo de la map
 SACEM = os.path.join(HERE, "assets")                        # calques Photoshop de David à l'échelle map (ps_base/ps_toit)
-OUT_TS = os.path.join(REPO, "tilesets", "sacem-test")      # copies de tilesets propres à la map de test
+OUT_TS = os.path.join(REPO, "tilesets", "campus")          # peintures de la map en ligne (campus.tmj) ; pour la map d'essais : tilesets/test
 PAINT = os.path.join(REPO, "paint-sacem")                  # entrées non-image du builder (eau, collisions, aires, nettoyages)
 PAINTINGS = ["floor", "walls", "furniture", "outer plant", "above", "roof"]
 
@@ -25,7 +25,7 @@ def save_rgba(a, path):
     Image.fromarray(a.astype(np.uint8), "RGBA").save(path)
 
 def load_map():
-    return json.load(open(os.path.join(REPO, "map.tmj"), encoding="utf-8"))
+    return json.load(open(os.path.join(REPO, "campus-archive.tmj"), encoding="utf-8"))   # campus d'origine 60×93 (archive), base géométrique de l'extension
 
 def walk(layers):
     for l in layers:

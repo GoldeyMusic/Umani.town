@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Rafraîchit la couverture des calques de peinture de la map de test SACEM avant le build (script "prebuild").
+// Rafraîchit la couverture des calques de peinture des maps pilotées par leurs peintures (campus.tmj, test.tmj) avant le build (script "prebuild").
 // Règle : la peinture fait foi. Pour chaque calque identité, une tuile existe si sa peinture a des pixels à cet endroit, sinon
 // elle est vide. Les tuiles d'autres tilesets (statue animée) ou retournées sont conservées. Toits de l'extension (x >= campus) :
 // dans le rectangle paint-sacem/roof-rect.json -> roofs/sacem (effacé par la porte), ailleurs -> roofs/ext (jamais effacé).
-// Même règle que tools/build_map.py --paint-coverage. Ainsi une retouche Photoshop des PNG de tilesets/sacem-test/ suffit :
+// Même règle que tools/build_map.py --paint-coverage. Ainsi une retouche Photoshop des PNG de tilesets/campus/ (ou tilesets/test/) suffit :
 // commit + push, le build met le .tmj à jour tout seul.
 import fs from "node:fs";
 import path from "node:path";
@@ -11,8 +11,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const MAP = path.join(ROOT, "sacem-test.tmj");
-const PAINT_DIR = path.join(ROOT, "tilesets", "sacem-test");
+const MAPS = ["campus.tmj", "test.tmj"];           // chaque map lit ses propres peintures (chemins des tilesets du .tmj) ; campus-archive.tmj n'est jamais touchée
 const ROOF_RECT = path.join(ROOT, "paint-sacem", "roof-rect.json");
 const CAMPUS_W = 60;                       // largeur du campus d'origine en tuiles : à droite, c'est l'extension
 const T = 32;
@@ -24,10 +23,12 @@ const LAYERS = {
 };
 const ROOF_TS = "coolio_roof";
 
-if (!fs.existsSync(MAP)) { console.log("refresh-coverage : pas de", MAP); process.exit(0); }
-const m = JSON.parse(fs.readFileSync(MAP, "utf8"));
-const W = m.width, H = m.height;
-const tilesets = Object.fromEntries(m.tilesets.map((t) => [t.name, t]));
+let m, W, H, tilesets;
+async function refresh(MAP) {
+if (!fs.existsSync(MAP)) { console.log("refresh-coverage : pas de", MAP); return; }
+m = JSON.parse(fs.readFileSync(MAP, "utf8"));
+W = m.width; H = m.height;
+tilesets = Object.fromEntries(m.tilesets.map((t) => [t.name, t]));
 
 function findLayer(layers, parts) {
     for (const l of layers) {
@@ -104,4 +105,6 @@ for (const [lpath, tsName] of Object.entries(LAYERS)) {
 if (changed) {
     fs.writeFileSync(MAP, JSON.stringify(m, null, 1), "utf8");          // même mise en forme que json.dump(indent=1)
     console.log(`refresh-coverage : ${MAP} mis à jour (${changed} changements)`);
-} else console.log("refresh-coverage : à jour");
+} else console.log(`refresh-coverage : ${path.basename(MAP)} à jour`);
+}
+for (const f of MAPS) await refresh(path.join(ROOT, f));

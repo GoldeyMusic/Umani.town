@@ -1930,12 +1930,12 @@
         {
          "name":"mapName",
          "type":"string",
-         "value":"UMANI Town"
+         "value":"UMANI Town (archive 2026-10)"
         }, 
         {
          "name":"script",
          "type":"string",
-         "value":"script.js"
+         "value":"campus-archive.js"
         }],
  "renderorder":"right-down",
  "tiledversion":"1.10.2",

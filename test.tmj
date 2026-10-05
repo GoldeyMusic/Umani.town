@@ -2254,12 +2254,12 @@
         {
          "name":"mapName",
          "type":"string",
-         "value":"UMANI Town (test SACEM)"
+         "value":"UMANI Town (test)"
         }, 
         {
          "name":"script",
          "type":"string",
-         "value":"sacem-test.js"
+         "value":"test.js"
         }],
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
@@ -2304,7 +2304,7 @@
         {
          "columns":108,
          "firstgid":286,
-         "image":"tilesets\/sacem-test\/coolio_above.png",
+         "image":"tilesets\/test\/coolio_above.png",
          "imageheight":2976,
          "imagewidth":3456,
          "margin":0,
@@ -2317,7 +2317,7 @@
         {
          "columns":108,
          "firstgid":10330,
-         "image":"tilesets\/sacem-test\/coolio_floor.png",
+         "image":"tilesets\/test\/coolio_floor.png",
          "imageheight":2976,
          "imagewidth":3456,
          "margin":0,
@@ -2330,7 +2330,7 @@
         {
          "columns":108,
          "firstgid":20374,
-         "image":"tilesets\/sacem-test\/coolio_furniture.png",
+         "image":"tilesets\/test\/coolio_furniture.png",
          "imageheight":2976,
          "imagewidth":3456,
          "margin":0,
@@ -2343,7 +2343,7 @@
         {
          "columns":108,
          "firstgid":30418,
-         "image":"tilesets\/sacem-test\/coolio_walls.png",
+         "image":"tilesets\/test\/coolio_walls.png",
          "imageheight":2976,
          "imagewidth":3456,
          "margin":0,
@@ -2695,7 +2695,7 @@
         {
          "columns":108,
          "firstgid":40462,
-         "image":"tilesets\/sacem-test\/coolio_roof.png",
+         "image":"tilesets\/test\/coolio_roof.png",
          "imageheight":2976,
          "imagewidth":3456,
          "margin":0,
@@ -3444,7 +3444,7 @@
         {
          "columns":108,
          "firstgid":50728,
-         "image":"tilesets\/sacem-test\/coolio_outer plant.png",
+         "image":"tilesets\/test\/coolio_outer plant.png",
          "imageheight":2976,
          "imagewidth":3456,
          "margin":0,
@@ -6889,7 +6889,7 @@
         {
          "columns":110,
          "firstgid":69358,
-         "image":"tilesets\/sacem-test\/God ray linear 45 tall.png",
+         "image":"tilesets\/test\/God ray linear 45 tall.png",
          "imageheight":4000,
          "imagewidth":3520,
          "margin":0,
@@ -6915,7 +6915,7 @@
         {
          "columns":108,
          "firstgid":90858,
-         "image":"tilesets\/sacem-test\/general shadow.png",
+         "image":"tilesets\/test\/general shadow.png",
          "imageheight":2976,
          "imagewidth":3456,
          "margin":0,

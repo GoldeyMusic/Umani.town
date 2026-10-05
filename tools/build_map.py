@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Génère une map WorkAdventure (.tmj) à partir de map.tmj et de peintures pleine taille étendues.
+Génère une map WorkAdventure (.tmj) à partir du campus d'origine (campus-archive.tmj) et de peintures pleine taille étendues.
 
 Principe de la map UMANI Town : les tilesets custom (coolio_floor/walls/furniture/outer plant/above/roof
 et general shadow) sont des images de la taille exacte de la map, découpées en tuiles de 32 px avec
@@ -10,9 +10,9 @@ script produit un nouveau .tmj : dimensions, tilesets (chemins des nouvelles ima
 autres tilesets, collisions, eau animée, aires, script.
 
 Usage :
-    python3 tools/build_map.py --src map.tmj --paintings tilesets/sacem-test --paint paint-sacem \
-                               --out sacem-test.tmj --script sacem-test.js [--name "UMANI Town (test SACEM)"]
-                               [--keep-collisions sacem-test.tmj] [--paint-coverage]
+    python3 tools/build_map.py --src campus-archive.tmj --paintings tilesets/campus --paint paint-sacem \
+                               --out campus.tmj --script campus.js [--name "UMANI Town"]
+                               [--keep-collisions campus.tmj] [--paint-coverage]   (map d'essais : tilesets/test, test.tmj, test.js)
 
 Dossier --paintings : coolio_floor.png, coolio_walls.png, coolio_furniture.png, coolio_outer plant.png,
     coolio_above.png, coolio_roof.png, general shadow.png, et optionnellement God ray linear 45 tall.png
@@ -49,7 +49,7 @@ def walk(layers):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default="map.tmj"); ap.add_argument("--paintings", required=True)
+    ap.add_argument("--src", default="campus-archive.tmj"); ap.add_argument("--paintings", required=True)
     ap.add_argument("--paint", default=None); ap.add_argument("--out", required=True)
     ap.add_argument("--script", default=None); ap.add_argument("--name", default=None)
     ap.add_argument("--keep-collisions", default=None, metavar="TMJ",
